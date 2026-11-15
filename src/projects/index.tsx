@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import blanketIcon from "../../assets/projects/blanket-icon.png";
 import cardPato from "../../assets/projects/card-cavaleiro_pato.svg";
 import cardMilho from "../../assets/projects/card-soldados_milho.svg";
 import cardPorquinho from "../../assets/projects/card-porquinho.svg";
@@ -9,18 +10,61 @@ import { useI18n } from "../i18n";
 import type { Dictionary } from "../i18n/dictionaries";
 
 type Project = {
-  id: "taverna" | "guerra" | "framepilot";
+  id: "blanket" | "taverna" | "guerra" | "framepilot";
   name: string;
   badge: string;
   icon?: string;
   link?: { href: string; label: string };
   meta?: string;
   tagline: string;
+  highlights?: string[];
   tags: string[];
   visual: ReactNode;
 };
 
 type Copy = Dictionary["projects"];
+
+function BlanketVisual({ tabs, typed, suggest }: { tabs: string[]; typed: string; suggest: string }) {
+  return (
+    <div className="bk" aria-hidden="true">
+      <div className="bk-chrome">
+        <div className="bk-tabs">
+          <span className="bk-tab is-active">
+            <img src={blanketIcon} alt="" width="14" height="14" />
+            {tabs[0]}
+          </span>
+          <span className="bk-tab">
+            <i />
+            {tabs[1]}
+          </span>
+          <span className="bk-newtab">+</span>
+          <span className="bk-dots">
+            <i />
+            <i />
+            <i />
+          </span>
+        </div>
+        <div className="bk-bar">
+          <span className="bk-lock" />
+          <span className="bk-url">
+            {typed}
+            <b>{suggest}</b>
+          </span>
+        </div>
+      </div>
+      <div className="bk-page">
+        <div className="bk-silk" />
+        <div className="bk-tiles">
+          <span />
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function TavernaVisual({ tasks }: { tasks: string[] }) {
   return (
@@ -94,6 +138,17 @@ function FramePilotVisual({ prompt }: { prompt: string }) {
 function buildProjects(copy: Copy): Project[] {
   return [
     {
+      id: "blanket",
+      name: copy.blanket.name,
+      badge: copy.blanket.badge,
+      icon: blanketIcon,
+      link: { href: "https://github.com/CaduhRoman/blanket", label: copy.blanket.link },
+      tagline: copy.blanket.tagline,
+      highlights: copy.blanket.highlights,
+      tags: copy.blanket.tags,
+      visual: <BlanketVisual tabs={copy.blanket.tabs} typed={copy.blanket.typed} suggest={copy.blanket.suggest} />,
+    },
+    {
       id: "taverna",
       name: "Taverna Harness",
       badge: copy.taverna.badge,
@@ -139,6 +194,13 @@ function ProjectCard({ project }: { project: Project }) {
           <span className="badge">{project.badge}</span>
         </header>
         <p className="proj-tagline">{project.tagline}</p>
+        {project.highlights && (
+          <ul className="proj-highlights">
+            {project.highlights.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        )}
         <footer className="proj-foot">
           <ul className="tags">
             {project.tags.map((tag) => (

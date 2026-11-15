@@ -10,6 +10,7 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/carlos-eduardo-romanow-silva-076260281/",
     instagram: "https://www.instagram.com/romanow.dev/",
     email: "caduromanow@hotmail.com",
+    logger: "https://grupologger.com.br",
   },
 };
 

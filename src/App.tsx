@@ -1,5 +1,7 @@
 import characterGif from "../assets/character.gif";
 import sideSprite from "../assets/character-side.png";
+import loggerDark from "../assets/logger/gglogo-branco-trim.png";
+import loggerLight from "../assets/logger/gglogo-preto.png";
 import { Avatar } from "./components/Avatar";
 import { ChatWidget } from "./assistant/ChatWidget";
 import { Header } from "./components/Header";
@@ -125,6 +127,19 @@ export default function App() {
                 <SocialLink href={`mailto:${links.email}`} label="E-mail" icon="email" />
               </nav>
             </div>
+
+            <a className="logger" href={links.logger} target="_blank" rel="noopener noreferrer">
+              {/* Uma logo por tema; o CSS mostra a certa. */}
+              <img className="logger-logo logger-logo--light" src={loggerLight} alt="" width="886" height="724" />
+              <img className="logger-logo logger-logo--dark" src={loggerDark} alt="" width="722" height="493" />
+              <span className="logger-text">
+                <strong>{t.hero.logger.title}</strong>
+                <span>{t.hero.logger.text}</span>
+              </span>
+              <span className="logger-arrow" aria-hidden="true">
+                ↗
+              </span>
+            </a>
           </div>
 
           <img className="hero-character" src={characterGif} alt={t.hero.characterAlt} width="322" height="596" />

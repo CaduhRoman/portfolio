@@ -3,7 +3,7 @@
 const en = {
   meta: {
     title: "Carlos Romanow · Software & AI Engineer",
-    description: "Software & AI engineer building agents, games and developer tools. See Taverna Harness, Guerra de Cartas and FramePilot.",
+    description: "Software & AI engineer building agents, games and developer tools. See Blanket, Taverna Harness, Guerra de Cartas and FramePilot.",
   },
   header: {
     nav: { projects: "My projects", education: "Education", contact: "Contact" },
@@ -21,10 +21,26 @@ const en = {
     socials: "Social links",
     characterAlt: "Pixel-art character of Carlos Romanow spinning",
     photoAlt: "Photo of Carlos Romanow",
+    logger: { title: "Grupo Logger", text: "Visit grupologger.com.br" },
   },
   projects: {
     title: "Currently building...",
     lead: "What I'm building right now.",
+    blanket: {
+      name: "Blanket",
+      badge: "In development",
+      tagline: "A Windows browser written in Rust on top of Servo: opens in half a second, renders pages in parallel and treats your RAM as something precious.",
+      highlights: [
+        "Servo engine, with WebView2 fallback for video sites",
+        "Tabs in the title bar and an address bar that guesses",
+        "Forgotten tabs sleep and wake up exactly where you left them",
+      ],
+      tags: ["Rust", "Servo", "egui", "WebView2"],
+      link: "github ↗",
+      tabs: ["New tab", "Servo docs"],
+      typed: "you",
+      suggest: "tube.com",
+    },
     taverna: {
       badge: "In progress",
       tagline: "Claude Code, Codex and Copilot at one table, each task in its own worktree.",
@@ -103,7 +119,7 @@ export type Dictionary = typeof en;
 const pt: Dictionary = {
   meta: {
     title: "Carlos Romanow · Engenheiro de software & IA",
-    description: "Engenheiro de software & IA construindo agentes, jogos e ferramentas para devs. Veja Taverna Harness, Guerra de Cartas e FramePilot.",
+    description: "Engenheiro de software & IA construindo agentes, jogos e ferramentas para devs. Veja Blanket, Taverna Harness, Guerra de Cartas e FramePilot.",
   },
   header: {
     nav: { projects: "Meus projetos", education: "Minha formação", contact: "Contato" },
@@ -121,10 +137,26 @@ const pt: Dictionary = {
     socials: "Redes",
     characterAlt: "Personagem pixelado de Carlos Romanow girando",
     photoAlt: "Foto de Carlos Romanow",
+    logger: { title: "Grupo Logger", text: "Conheça em grupologger.com.br" },
   },
   projects: {
     title: "Trabalhando em...",
     lead: "O que estou construindo agora.",
+    blanket: {
+      name: "Blanket",
+      badge: "Em desenvolvimento",
+      tagline: "Um navegador para Windows escrito em Rust sobre o Servo: abre em meio segundo, renderiza as páginas em paralelo e trata a sua RAM como coisa preciosa.",
+      highlights: [
+        "Motor Servo, com WebView2 de reserva para sites de vídeo",
+        "Abas na barra de título e uma barra de endereço que adivinha",
+        "Abas esquecidas adormecem e acordam onde você parou",
+      ],
+      tags: ["Rust", "Servo", "egui", "WebView2"],
+      link: "github ↗",
+      tabs: ["Nova aba", "Documentação do Servo"],
+      typed: "you",
+      suggest: "tube.com",
+    },
     taverna: {
       badge: "Em construção",
       tagline: "Claude Code, Codex e Copilot numa mesa só, cada task na sua worktree.",

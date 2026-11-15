@@ -11,6 +11,7 @@ export const KNOWLEDGE = `
 - Portfolio: https://romanow.pages.dev
 
 ## Current projects
+- Blanket (in development): a Windows browser written in Rust on top of the Servo engine. Opens in about half a second, computes style and layout in parallel across all cores, and sleeps tabs forgotten for hours to free RAM (they wake up where you left them, scroll and history included). Tabs live in the title bar, the address bar autocompletes from your most visited and most recent sites, and video sites (YouTube, Twitch, Netflix and others) open automatically in a WebView2 compatibility mode inside the same window. Stack: Rust, Servo, egui, WebView2. MPL-2.0. Windows 10/11 x64, distributed as source for now. Code: https://github.com/CaduhRoman/blanket
 - Taverna Harness (in progress): a desktop app that puts Claude Code, Codex and Copilot at one table, each task in its own git worktree. Stack: C#, Avalonia, agents. Working on: tab system, permissions popover, context summarization. Code: https://github.com/CaduhRoman/taverna-harness
 - Card War / Guerra de Cartas (beta): real-time card battles in the browser, 1v1 or 2v2 online. Stack: Three.js, Next.js, Supabase. Play: https://guerra-de-cartas.vercel.app
 - FramePilot (MVP): desktop app for video editing through chat; Claude writes the cuts in Remotion. Stack: Electron, Remotion, Claude Code.

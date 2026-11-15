@@ -343,6 +343,70 @@ h1 {
   margin-top: 32px;
 }
 
+/* Card do Grupo Logger, abaixo dos botões do hero. */
+.logger {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+  padding: 10px 18px 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
+}
+
+.logger:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.logger-logo {
+  width: 44px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.logger-logo--dark,
+:root[data-theme="dark"] .logger-logo--light {
+  display: none;
+}
+
+:root[data-theme="dark"] .logger-logo--dark {
+  display: block;
+}
+
+.logger-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.logger-text strong {
+  font-family: var(--font-display);
+  font-size: 16px;
+}
+
+.logger-text span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.logger-arrow {
+  margin-left: 6px;
+  color: var(--muted);
+  transition: transform 0.2s;
+}
+
+.logger:hover .logger-arrow {
+  color: var(--ink);
+  transform: translate(2px, -2px);
+}
+
 .button {
   display: inline-flex;
   align-items: center;
@@ -574,6 +638,33 @@ h2 {
   opacity: 0.78;
 }
 
+.proj-highlights {
+  display: grid;
+  gap: 7px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  opacity: 0.68;
+}
+
+.proj-highlights li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.proj-highlights li::before {
+  content: "";
+  position: absolute;
+  top: 0.52em;
+  left: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: #5bd68a;
+}
+
 .proj-foot {
   display: flex;
   align-items: center;
@@ -612,6 +703,242 @@ a.proj-link:hover {
   opacity: 1;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* Blanket: um navegador em Rust, largo em cima dos outros tres */
+
+.proj--blanket {
+  grid-column: 1 / -1;
+  flex-direction: row-reverse;
+  background: radial-gradient(120% 140% at 85% 0%, #10231b 0%, #0b0f0e 55%, #08090a 100%);
+  color: #eaf2ee;
+}
+
+.proj--blanket .proj-visual {
+  flex: 1 1 56%;
+  display: flex;
+  align-items: stretch;
+  height: auto;
+  min-height: 320px;
+  padding: 34px 0 0 34px;
+}
+
+.proj--blanket .proj-body {
+  flex: 1 1 44%;
+  justify-content: center;
+  gap: 14px;
+  padding: 36px 34px;
+}
+
+.proj--blanket .proj-head h3 {
+  font-size: 1.35rem;
+  letter-spacing: -0.01em;
+}
+
+.proj--blanket .proj-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 0 22px rgb(91 214 138 / 0.22);
+}
+
+.proj--blanket .proj-tagline {
+  max-width: 46ch;
+  font-size: 1rem;
+}
+
+.proj--blanket .badge {
+  background: rgb(91 214 138 / 0.16);
+  color: #5bd68a;
+}
+
+.proj--blanket .tags li {
+  background: rgb(234 242 238 / 0.08);
+}
+
+/* Janela do navegador */
+
+.bk {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 12px 0 0 0;
+  border-right: 0;
+  border-bottom: 0;
+  overflow: hidden;
+  background: #0d1211;
+  box-shadow: -18px -14px 40px rgb(0 0 0 / 0.35);
+}
+
+.bk-chrome {
+  flex: none;
+  display: grid;
+  gap: 8px;
+  padding: 9px 10px 10px;
+  background: rgb(255 255 255 / 0.035);
+  border-bottom: 1px solid rgb(255 255 255 / 0.07);
+}
+
+.bk-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+}
+
+.bk-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 150px;
+  padding: 5px 11px;
+  border-radius: 8px 8px 0 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: rgb(234 242 238 / 0.5);
+}
+
+.bk-tab.is-active {
+  background: rgb(255 255 255 / 0.09);
+  color: #eaf2ee;
+  box-shadow: inset 0 1px 0 rgb(91 214 138 / 0.35);
+}
+
+.bk-tab i {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.16);
+}
+
+.bk-tab img {
+  flex: none;
+  border-radius: 3px;
+}
+
+.bk-newtab {
+  padding: 0 5px;
+  color: rgb(234 242 238 / 0.42);
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.bk-dots {
+  display: flex;
+  gap: 5px;
+  margin-left: auto;
+}
+
+.bk-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.14);
+}
+
+.bk-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.35);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+}
+
+.bk-lock {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #5bd68a;
+}
+
+.bk-url {
+  color: rgb(234 242 238 / 0.8);
+}
+
+.bk-url b {
+  padding: 1px 0 1px 1px;
+  background: rgb(91 214 138 / 0.26);
+  color: #eaf2ee;
+  font-weight: 400;
+}
+
+.bk-url::after {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 0.95em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  background: #5bd68a;
+  animation: bk-caret 1.1s steps(1) infinite;
+}
+
+@keyframes bk-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.bk-page {
+  position: relative;
+  flex: 1;
+  min-height: 150px;
+  overflow: hidden;
+}
+
+.bk-silk {
+  position: absolute;
+  inset: -30%;
+  background:
+    radial-gradient(42% 52% at 24% 32%, rgb(91 214 138 / 0.55), transparent 70%),
+    radial-gradient(46% 50% at 74% 26%, rgb(56 189 248 / 0.34), transparent 70%),
+    radial-gradient(52% 58% at 58% 86%, rgb(129 112 255 / 0.32), transparent 72%),
+    #0a1412;
+  filter: blur(14px) saturate(1.1);
+  animation: bk-silk 14s ease-in-out infinite alternate;
+}
+
+@keyframes bk-silk {
+  to {
+    transform: scale(1.14) translate3d(4%, -3%, 0) rotate(8deg);
+  }
+}
+
+.bk-tiles {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 18px 20px;
+}
+
+.bk-tiles span {
+  width: 54px;
+  height: 40px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 9px;
+  background: rgb(10 20 18 / 0.42);
+  backdrop-filter: blur(6px);
+  transition: transform 0.3s ease;
+}
+
+.proj--blanket:hover .bk-tiles span:nth-child(odd) {
+  transform: translateY(-5px);
+}
+
+.proj--blanket:hover .bk-tiles span:nth-child(even) {
+  transform: translateY(-9px);
 }
 
 /* Taverna Harness: ilha escura com luz de lanterna */
@@ -1115,6 +1442,19 @@ a.proj-link:hover {
 }
 
 @media (max-width: 860px) {
+  .proj--blanket {
+    flex-direction: column;
+  }
+
+  .proj--blanket .proj-visual {
+    min-height: 240px;
+    padding: 26px 0 0 26px;
+  }
+
+  .proj--blanket .proj-body {
+    padding: 24px 26px 26px;
+  }
+
   .hero,
   .education {
     grid-template-columns: 1fr;
