@@ -6,7 +6,7 @@ import { Avatar } from "./components/Avatar";
 import { ChatWidget } from "./assistant/ChatWidget";
 import { Header } from "./components/Header";
 import { useI18n } from "./i18n";
-import { certifications, education, profile } from "./profile";
+import { certifications, credlyProfileUrl, education, profile } from "./profile";
 import { Projects } from "./projects";
 
 const icons = {
@@ -177,17 +177,51 @@ export default function App() {
             </div>
 
             <div className="certs">
-              <h3>{t.education.certsTitle}</h3>
+              <div className="certs-head">
+                <h3>{t.education.certsTitle}</h3>
+                <a className="certs-credly" href={credlyProfileUrl} target="_blank" rel="noopener noreferrer">
+                  {t.education.certsCredly}
+                </a>
+              </div>
               <ul>
-                {certifications.map((cert) => (
-                  <li key={cert.id}>
-                    <a href={cert.url} target="_blank" rel="noopener noreferrer">
-                      <LineIcon name={cert.kind} />
-                      <span className="cert-title">{t.education.certs[cert.id]}</span>
-                      <span className="cert-issuer">{cert.issuer}</span>
-                    </a>
-                  </li>
-                ))}
+                {certifications.map((cert) => {
+                  const meta = cert.id in t.education.certsMeta
+                    ? t.education.certsMeta[cert.id as keyof typeof t.education.certsMeta]
+                    : undefined;
+                  const featured = "featured" in cert && cert.featured;
+                  const pending = "inProgress" in cert && cert.inProgress;
+                  const badges = "badges" in cert ? cert.badges : undefined;
+                  return (
+                    <li
+                      key={cert.id}
+                      className={[featured && "cert--featured", pending && "cert--pending"].filter(Boolean).join(" ") || undefined}
+                    >
+                      <a className="cert-link" href={cert.url} target="_blank" rel="noopener noreferrer">
+                        <LineIcon name={cert.kind} />
+                        <span className="cert-copy">
+                          <span className="cert-title">{t.education.certs[cert.id]}</span>
+                          {meta && <span className="cert-meta">{meta}</span>}
+                        </span>
+                        <span className="cert-issuer">{cert.issuer}</span>
+                      </a>
+                      {badges && (
+                        <ul className="cert-badges">
+                          {badges.map((badge) => (
+                            <li key={badge.id}>
+                              <a className="cert-link" href={cert.url} target="_blank" rel="noopener noreferrer">
+                                <LineIcon name="course" />
+                                <span className="cert-copy">
+                                  <span className="cert-title">{t.education.certs[badge.id]}</span>
+                                </span>
+                                <span className="cert-issuer">{t.education.skillBadge}</span>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>

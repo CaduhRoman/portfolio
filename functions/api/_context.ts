@@ -21,6 +21,13 @@ export const KNOWLEDGE = `
 - Postgraduate: next step still being defined.
 
 ## Certifications & awards
+Recent Google Cloud completion certificates and skill badges, issued by November 2026. Credly profile: https://www.credly.com/users/carlos-eduardo-romanow-silva.29ca2244/badges/credly
+- Google Cloud Career Launchpad LatAm (Google Cloud and UFMS partnership), completed 11/2026
+- AI Agents: Gemini Enterprise Agent Ready (GEAR, 16h), with skill badges: Engineer AI Agents with Agent Development Kit (ADK); Orchestrate Multi-agent Workflows with Gemini Enterprise; Deploy Multi-Agent Architectures; Create Your First Gemini Enterprise Application
+- Google Cloud Computing Foundations Certificate (40h), with skill badges: Build a Secure Google Cloud Network; Implement Load Balancing on Compute Engine; Set Up an App Dev Environment on Google Cloud; Prepare Data for ML APIs on Google Cloud
+- Google Cloud Generative AI Leader (16h)
+- Google Cloud Digital Leader (9h)
+- In progress: Cloud Engineering specialization (3 of 5 labs)
 - IBM: Python for Data Science, AI & Development
 - IBM: Data Visualization and Dashboards with Excel and Cognos
 - Coursera: Data Analytics Essentials
