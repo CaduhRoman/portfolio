@@ -25,7 +25,61 @@ export const education: Education[] = [
   { id: "postgrad" },
 ];
 
+export const credlyProfileUrl =
+  "https://www.credly.com/users/carlos-eduardo-romanow-silva.29ca2244/badges/credly";
+
 export const certifications = [
+  {
+    id: "launchpad",
+    issuer: "Google Cloud",
+    kind: "course",
+    url: credlyProfileUrl,
+    featured: true,
+  },
+  {
+    id: "gear",
+    issuer: "Google Cloud",
+    kind: "course",
+    url: credlyProfileUrl,
+    featured: true,
+    badges: [
+      { id: "gearAdk" },
+      { id: "gearOrchestrate" },
+      { id: "gearDeploy" },
+      { id: "gearFirstApp" },
+    ],
+  },
+  {
+    id: "foundations",
+    issuer: "Google Cloud",
+    kind: "course",
+    url: credlyProfileUrl,
+    badges: [
+      { id: "foundationsNetwork" },
+      { id: "foundationsLb" },
+      { id: "foundationsAppDev" },
+      { id: "foundationsMl" },
+    ],
+  },
+  {
+    id: "genAiLeader",
+    issuer: "Google Cloud",
+    kind: "course",
+    url: credlyProfileUrl,
+  },
+  {
+    id: "digitalLeader",
+    issuer: "Google Cloud",
+    kind: "course",
+    url: credlyProfileUrl,
+  },
+  {
+    id: "cloudEng",
+    issuer: "Google Cloud",
+    kind: "course",
+    url: credlyProfileUrl,
+    inProgress: true,
+  },
   {
     id: "ibmPython",
     issuer: "IBM",
